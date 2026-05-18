@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undetected Spoofer & Bypass</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bgDark: '#030611',
+                        navBg: '#090e1a',
+                        cardBg: '#0b1220',
+                        primaryBlue: '#3b82f6',
+                        textGray: '#9ca3af',
+                        borderDark: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #030611;
+            color: white;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Mavi Merkezli Parlama Teması (Glow Effect) */
+        .bg-glow-center {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(29, 78, 216, 0.04) 40%, transparent 75%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col items-center min-h-screen">
+
+    <!-- Sadece Mavi Glow Teması Aktif -->
+    <div class="bg-glow-center"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="w-full max-w-7xl mx-auto px-4 py-6 flex justify-between items-center relative z-20">
+        <!-- Logo -->
+        <div onclick="navigateTo('home')" class="flex items-center justify-center w-12 h-12 rounded-full bg-navBg border border-borderDark cursor-pointer hover:border-blue-500/50 transition-all duration-300">
+            <i class="fa-solid fa-fire text-red-500 text-xl"></i>
+        </div>
+
+        <!-- Center Nav Links -->
+        <div class="flex items-center bg-navBg border border-borderDark rounded-full p-1.5 space-x-1">
+            <button id="nav-home" onclick="navigateTo('home')" class="flex items-center space-x-2 bg-primaryBlue text-white px-5 py-2 rounded-full text-sm font-medium shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300">
+                <i class="fa-solid fa-house text-xs"></i>
+                <span>Home</span>
+            </button>
+            <button id="nav-products" onclick="navigateTo('products')" class="flex items-center space-x-2 text-textGray hover:text-white px-5 py-2 rounded-full text-sm font-medium transition-all duration-300">
+                <i class="fa-solid fa-cube text-xs"></i>
+                <span>Products</span>
+            </button>
+            <a href="https://discord.gg/eqe2e4K75k" target="_blank" class="flex items-center space-x-2 text-textGray hover:text-white px-5 py-2 rounded-full text-sm font-medium transition-colors">
+                <i class="fa-regular fa-circle-question text-xs"></i>
+                <span>Support</span>
+            </a>
+        </div>
+
+        <!-- Right Side Icons -->
+        <div class="flex items-center space-x-4">
+            <button class="text-textGray hover:text-white transition-colors p-2" onclick="navigateTo('products')">
+                <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            </button>
+            <a href="https://discord.gg/eqe2e4K75k" target="_blank" class="bg-blue-500/10 hover:bg-blue-500/20 text-primaryBlue border border-primaryBlue/20 px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. ANA SAYFA GÖRÜNÜMÜ -->
+    <div id="view-home" class="flex-grow flex flex-col justify-center items-center text-center px-4 mt-16 md:mt-28 relative z-10 w-full max-w-5xl mx-auto">
+        
+        <!-- Trustpilot Badge -->
+        <div class="mb-6 flex items-center space-x-2 bg-navBg border border-borderDark px-4 py-1.5 rounded-full shadow-lg">
+            <i class="fa-solid fa-star text-green-500 text-xs"></i>
+            <span class="text-xs font-semibold text-gray-200">Excellent on Trustpilot</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-none mb-6 text-white">
+            Undetected Spoofer<br>
+            <span class="text-primaryBlue">& ELX.WTF Bypass</span>
+        </h1>
+
+        <!-- Sub-headline -->
+        <p class="text-textGray text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+            The #1 source for undetected hardware spoofing. Get elite performance<br class="hidden md:block">
+            and instant unban services. Trusted by 6,000+ customers worldwide.
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <button onclick="navigateTo('products')" class="w-full sm:w-auto bg-primaryBlue hover:bg-blue-600 text-white px-8 py-3.5 rounded-xl font-semibold flex items-center justify-center space-x-3 transition-all duration-300 shadow-[0_0_20px_rgba(59,130,246,0.4)]">
+                <i class="fa-solid fa-cube"></i>
+                <span>Shop Now</span>
+            </button>
+            <a href="https://discord.gg/eqe2e4K75k" target="_blank" class="w-full sm:w-auto bg-navBg hover:bg-gray-800 border border-borderDark text-white px-8 py-3.5 rounded-xl font-semibold flex items-center justify-center space-x-3 transition-colors">
+                <i class="fa-brands fa-discord"></i>
+                <span>Join Community</span>
+            </a>
+        </div>
+    </div>
+
+
+    <!-- 2. "DIGITAL COLLECTION" KOLEKSİYON SAYFASI GÖRÜNÜMÜ -->
+    <div id="view-products" class="hidden flex-grow flex flex-col px-4 mt-12 relative z-10 w-full max-w-7xl mx-auto pb-24">
+        <!-- Title & Subtitle -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">
+                Digital <span class="text-primaryBlue">Collection</span>
+            </h1>
+            <p class="text-textGray max-w-2xl mx-auto text-sm md:text-base">
+                Browse our premier hardware spoofing solution. Instant delivery and dedicated support on all purchases.
+            </p>
+        </div>
+
+        <!-- Browse Header -->
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8 w-full border-b border-borderDark/50 pb-6">
+            <h2 class="text-xl md:text-2xl font-bold text-white">Available Products</h2>
+        </div>
+
+        <!-- Sadece Spoofer Kartı -->
+        <div class="flex justify-center items-center w-full">
+            <div onclick="navigateTo('spoofer-detail')" class="group bg-cardBg border border-borderDark rounded-3xl overflow-hidden cursor-pointer hover:border-blue-500/50 transition-all duration-300 flex flex-col md:flex-row w-full max-w-3xl shadow-2xl relative">
+                <!-- Sol Görsel Kısmı -->
+                <div class="relative w-full md:w-1/2 aspect-[16/10] md:aspect-auto overflow-hidden bg-cover bg-center min-h-[260px]" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop');">
+                    <div class="absolute inset-0 bg-[#080d17]/85 mix-blend-multiply"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-cardBg via-transparent to-transparent"></div>
+                    
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span class="bg-blue-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-md">
+                            <i class="fa-solid fa-star text-[8px]"></i> Best Seller
+                        </span>
+                    </div>
+
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-4">
+                        <i class="fa-solid fa-microchip text-primaryBlue text-4xl mb-2 drop-shadow-[0_0_8px_rgba(59,130,246,0.6)]"></i>
+                        <h3 class="text-4xl font-black text-primaryBlue italic tracking-wider drop-shadow-md">ELX.WTF</h3>
+                        <span class="text-sm font-semibold text-white tracking-widest uppercase">SPOOFER</span>
+                    </div>
+                </div>
+
+                <!-- Sağ Detay Kısmı -->
+                <div class="p-8 flex flex-col justify-between flex-grow md:w-1/2">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-2xl font-bold text-white group-hover:text-primaryBlue transition-colors">Spoofer</h4>
+                            <span class="bg-emerald-500/10 text-emerald-400 text-xs px-2.5 py-1 rounded-full font-bold flex items-center gap-1.5">
+                                <div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> ONLINE
+                            </span>
+                        </div>
+                        <p class="text-textGray text-sm mb-6 leading-relaxed">
+                            Premium, undetected HWID spoofing software. Instantly bypass restrictions and play your favorite games without interruptions.
+                        </p>
+                    </div>
+
+                    <div class="flex items-end justify-between pt-4 border-t border-borderDark/40">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-textGray uppercase tracking-wider">Starting at</span>
+                            <span class="text-2xl font-black text-white">$2.00</span>
+                        </div>
+                        
+                        <span class="bg-primaryBlue hover:bg-blue-600 text-white px-6 py-3 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-md">
+                            <span>View Product</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 3. SPOOFER DETAY SAYFASI GÖRÜNÜMÜ (Ana Satış Sayfası) -->
+    <div id="view-spoofer-detail" class="hidden flex-grow flex flex-col px-4 mt-8 relative z-10 w-full max-w-6xl mx-auto pb-24">
+        
+        <!-- Breadcrumb -->
+        <div class="w-full text-left mb-8 text-sm text-textGray font-medium">
+            <span onclick="navigateTo('home')" class="hover:text-white cursor-pointer transition-colors">Home</span> &gt; 
+            <span onclick="navigateTo('products')" class="hover:text-white cursor-pointer transition-colors">Products</span> &gt; 
+            <span class="text-white">Spoofer</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_450px] gap-12 w-full">
+            
+            <!-- SOL KOLON: Resim ve Özellik Kartları -->
+            <div class="flex flex-col space-y-6">
+                <!-- Ürün Görseli -->
+                <div class="w-full aspect-[16/9] rounded-3xl bg-navBg border border-borderDark overflow-hidden relative flex items-center justify-center bg-cover bg-center shadow-[0_0_40px_rgba(59,130,246,0.15)]" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop');">
+                     <div class="absolute inset-0 bg-[#080d17]/80 mix-blend-multiply"></div>
+                     <div class="absolute inset-0 bg-gradient-to-t from-[#080d17] to-transparent"></div>
+                     
+                     <!-- ELX.WTF Spoofer Başlığı -->
+                     <div class="relative z-10 flex flex-col items-center">
+                         <i class="fa-solid fa-microchip text-primaryBlue text-5xl mb-4 drop-shadow-[0_0_15px_rgba(59,130,246,0.8)]"></i>
+                         <h2 class="text-6xl font-black tracking-widest text-primaryBlue drop-shadow-lg uppercase" style="text-shadow: 0 0 20px rgba(59,130,246,0.6);">ELX.WTF</h2>
+                         <h3 class="text-3xl font-bold tracking-widest text-white mt-1">SPOOFER</h3>
+                     </div>
+
+                     <div class="absolute top-4 left-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 backdrop-blur-md">
+                         <i class="fa-solid fa-bolt"></i> Instant Delivery
+                     </div>
+                </div>
+
+                <!-- 3'lü Bilgi Kartları -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-navBg border border-borderDark rounded-2xl p-5 flex flex-col items-start hover:border-gray-600 transition-colors">
+                        <i class="fa-solid fa-shield-halved text-primaryBlue text-2xl mb-3"></i>
+                        <span class="text-textGray text-xs mb-1">Service</span>
+                        <span class="font-bold text-base text-white">Secure</span>
+                    </div>
+                    <div class="bg-navBg border border-borderDark rounded-2xl p-5 flex flex-col items-start hover:border-gray-600 transition-colors">
+                        <i class="fa-solid fa-bolt text-primaryBlue text-2xl mb-3"></i>
+                        <span class="text-textGray text-xs mb-1">Delivery</span>
+                        <span class="font-bold text-base text-white">Instant</span>
+                    </div>
+                    <div class="bg-navBg border border-borderDark rounded-2xl p-5 flex flex-col items-start hover:border-gray-600 transition-colors">
+                        <i class="fa-solid fa-globe text-primaryBlue text-2xl mb-3"></i>
+                        <span class="text-textGray text-xs mb-1">Support</span>
+                        <span class="font-bold text-base text-white">24/7</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAĞ KOLON: Satın Alma Seçenekleri ve Detaylar -->
+            <div class="flex flex-col text-left">
+                <!-- Rozet -->
+                <div class="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 px-3 py-1 rounded-full text-xs font-bold w-max mb-5">
+                    <i class="fa-solid fa-trophy"></i> #1 Best Seller
+                </div>
+                
+                <!-- Başlık -->
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">Spoofer</h1>
+                <p class="text-textGray text-sm mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-fire text-orange-500"></i> High demand this week
+                </p>
+
+                <!-- Status Badges -->
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-emerald-400"></div> ONLINE
+                    </span>
+                    <span class="bg-primaryBlue/10 text-primaryBlue border border-primaryBlue/20 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> INSTANT DELIVERY
+                    </span>
+                </div>
+
+                <!-- Reviews -->
+                <div class="flex items-center flex-wrap gap-x-3 gap-y-2 text-sm text-textGray mb-8">
+                    <span class="text-yellow-500 font-bold"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <span class="opacity-50">•</span>
+                    <span>6000+ Verified Reviews</span>
+                    <span class="opacity-50">•</span>
+                    <span class="text-emerald-400 font-medium">Trusted by 10,000+ users</span>
+                </div>
+
+                <!-- Dinamik Fiyat Göstergesi -->
+                <div class="text-5xl md:text-6xl font-bold text-white mb-3 tracking-tight" id="price-display">$5.00</div>
+                
+                <!-- Viewing Now & Guarantee -->
+                <div class="flex flex-col gap-2 mb-8">
+                    <div class="flex items-center gap-2 text-emerald-400 text-sm font-bold">
+                        <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                        <span id="viewing-count">105</span> VIEWING NOW
+                    </div>
+                    <div class="flex items-center gap-4 mt-2">
+                        <span class="text-emerald-400 text-xs font-medium flex items-center gap-1"><i class="fa-solid fa-shield-check"></i> 7-Day Guarantee</span>
+                        <span class="text-primaryBlue text-xs font-medium flex items-center gap-1"><i class="fa-solid fa-bolt"></i> Instant Support</span>
+                    </div>
+                    <p class="text-textGray text-[11px] mt-1 flex items-center gap-1"><i class="fa-solid fa-lock text-orange-400"></i> Full refund within 7 days — no questions asked</p>
+                </div>
+
+                <!-- Seçenekler Kutusu -->
+                <div class="w-full mb-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold text-textGray uppercase tracking-widest">Select Option</span>
+                        <!-- Aktif Adet (Quantity) Değiştirici -->
+                        <div class="flex items-center bg-navBg border border-borderDark rounded-lg overflow-hidden h-8">
+                            <button onclick="changeQuantity(-1)" class="px-3 text-textGray hover:text-white hover:bg-gray-800 transition-colors h-full font-bold">-</button>
+                            <span id="quantity-display" class="px-4 font-semibold text-white border-x border-borderDark h-full flex items-center text-sm">1</span>
+                            <button onclick="changeQuantity(1)" class="px-3 text-textGray hover:text-white hover:bg-gray-800 transition-colors h-full font-bold">+</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <!-- Lifetime (Varsayılan 5 Dolar) -->
+                        <div id="opt-lifetime" onclick="selectOption('lifetime')" class="cursor-pointer relative border-[1.5px] border-yellow-500 bg-yellow-500/5 rounded-xl p-5 transition-all">
+                            <div class="absolute -top-2.5 left-4 bg-orange-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-fire text-[8px]"></i> Few left
+                            </div>
+                            <div class="absolute top-4 right-4 bg-yellow-500 text-black text-[10px] font-bold px-2.5 py-1 rounded-md">
+                                BEST VALUE
+                            </div>
+                            
+                            <h3 class="text-white font-bold text-base mb-1 pr-20">Lifetime — Pay once, keep forever</h3>
+                            <div class="flex items-end gap-2 mb-1">
+                                <span class="text-textGray text-sm">$5.00</span>
+                                <span class="text-textGray line-through text-xs opacity-50">$30.00/year</span>
+                            </div>
+                            <div class="text-emerald-400 text-xs font-bold mb-2">Save $25.00+ 💰</div>
+                            <div class="text-yellow-500 text-xs font-medium flex items-center gap-1"><i class="fa-solid fa-bolt"></i> Most popular choice right now</div>
+                        </div>
+
+                        <!-- One Time (2 Dolar) -->
+                        <div id="opt-onetime" onclick="selectOption('onetime')" class="cursor-pointer relative border-[1.5px] border-borderDark bg-navBg hover:border-gray-600 rounded-xl p-5 transition-all">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="text-white font-medium text-base">One Time</h3>
+                                <i id="check-onetime" class="fa-solid fa-check text-primaryBlue hidden"></i>
+                            </div>
+                            <div class="text-textGray font-medium text-sm">$2.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Satın Alma Butonu (Doğrudan Discord'a Yönlendirir) -->
+                <div class="flex w-full">
+                    <a href="https://discord.gg/eqe2e4K75k" target="_blank" class="flex-1 bg-primaryBlue hover:bg-blue-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors shadow-[0_0_20px_rgba(59,130,246,0.3)] text-base">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Buy Now with Discord</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript - Dinamik Sayfa Yönlendirmesi ve Kontroller -->
+    <script>
+        let currentQuantity = 1;
+        let selectedOption = 'lifetime';
+
+        function navigateTo(targetView) {
+            // Tüm görünümleri gizle
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-products').classList.add('hidden');
+            document.getElementById('view-spoofer-detail').classList.add('hidden');
+
+            // Aktif sekmeyi göster
+            if (targetView === 'home') {
+                document.getElementById('view-home').classList.remove('hidden');
+                updateActiveNav('nav-home');
+            } else if (targetView === 'products') {
+                document.getElementById('view-products').classList.remove('hidden');
+                updateActiveNav('nav-products');
+            } else if (targetView === 'spoofer-detail') {
+                document.getElementById('view-spoofer-detail').classList.remove('hidden');
+                updateActiveNav('nav-products');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navigasyon pillerinin aktif-pasif stil durumları
+        function updateActiveNav(activeId) {
+            const navHome = document.getElementById('nav-home');
+            const navProducts = document.getElementById('nav-products');
+
+            // Sıfırla
+            [navHome, navProducts].forEach(btn => {
+                btn.className = "flex items-center space-x-2 text-textGray hover:text-white px-5 py-2 rounded-full text-sm font-medium transition-all duration-300";
+                const icon = btn.querySelector('i');
+                if(icon) icon.className = icon.className.replace('text-white', '');
+            });
+
+            // Aktifi uygula
+            const activeBtn = document.getElementById(activeId);
+            if (activeBtn) {
+                activeBtn.className = "flex items-center space-x-2 bg-primaryBlue text-white px-5 py-2 rounded-full text-sm font-medium shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300";
+            }
+        }
+
+        // Ürün Seçeneği Değiştirme ve Fiyat Güncelleme
+        function selectOption(opt) {
+            selectedOption = opt;
+            calculateAndDisplayPrice();
+
+            const optLifetime = document.getElementById('opt-lifetime');
+            const optOneTime = document.getElementById('opt-onetime');
+            const checkOneTime = document.getElementById('check-onetime');
+
+            if (opt === 'lifetime') {
+                // Lifetime Aktif Stili (Sarı Tema)
+                optLifetime.className = "cursor-pointer relative border-[1.5px] border-yellow-500 bg-yellow-500/5 rounded-xl p-5 transition-all";
+                
+                // One Time Pasif Stili
+                optOneTime.className = "cursor-pointer relative border-[1.5px] border-borderDark bg-navBg hover:border-gray-600 rounded-xl p-5 transition-all";
+                checkOneTime.classList.add('hidden');
+            } else {
+                // Lifetime Pasif Stili
+                optLifetime.className = "cursor-pointer relative border-[1.5px] border-borderDark bg-navBg hover:border-gray-600 rounded-xl p-5 transition-all";
+                
+                // One Time Aktif Stili (Mavi Tema)
+                optOneTime.className = "cursor-pointer relative border-[1.5px] border-primaryBlue bg-primaryBlue/5 rounded-xl p-5 transition-all";
+                checkOneTime.classList.remove('hidden');
+            }
+        }
+
+        // Adet (Quantity) Arttırıcı/Azaltıcı Fonksiyonu
+        function changeQuantity(val) {
+            currentQuantity += val;
+            if (currentQuantity < 1) {
+                currentQuantity = 1;
+            }
+            document.getElementById('quantity-display').innerText = currentQuantity;
+            calculateAndDisplayPrice();
+        }
+
+        // Dinamik Fiyat Hesaplayıcı
+        function calculateAndDisplayPrice() {
+            const basePrice = (selectedOption === 'lifetime') ? 5.00 : 2.00;
+            const totalPrice = basePrice * currentQuantity;
+            document.getElementById('price-display').innerText = `$${totalPrice.toFixed(2)}`;
+        }
+
+        // Canlı izleme sayısını rastgele simüle etme
+        setInterval(() => {
+            const countEl = document.getElementById('viewing-count');
+            if (countEl) {
+                let current = parseInt(countEl.innerText);
+                let change = Math.floor(Math.random() * 7) - 3; // -3 ile +3 arası
+                let updated = current + change;
+                if (updated < 80) updated = 80;
+                if (updated > 125) updated = 125;
+                countEl.innerText = updated;
+            }
+        }, 4000);
+    </script>
+</body>
+</html>
